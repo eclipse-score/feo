@@ -20,6 +20,8 @@ Lint Rust code (clippy)
 bazel build --config=lint-rust //...
 ```
 
+The strict Clippy aspect can also be enabled for builds or tests with `--config=clippy-strict`.
+
 ## Bazel quick-start
 
 The recommended way to run `bazel` is with [`bazelisk`][bazelisk].
