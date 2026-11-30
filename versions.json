@@ -18,5 +18,9 @@
   {
     "version": "pr-123",
     "url": "https://eclipse-score.github.io/feo/pr-123/"
+  },
+  {
+    "version": "pr-122",
+    "url": "https://eclipse-score.github.io/feo/pr-122/"
   }
 ]
