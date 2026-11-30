@@ -31,11 +31,13 @@ build:x86_64-linux --platforms=@score_bazel_platforms//:x86_64-linux-gcc_12.2.0-
 build:x86_64-linux --extra_toolchains=@score_gcc_x86_64_toolchain//:x86_64-linux-gcc_12.2.0-posix
 build:x86_64-linux --extra_toolchains=@score_toolchains_rust//toolchains/ferrocene:ferrocene_x86_64_unknown_linux_gnu
 
-# Clippy linting (enabled by default)
-build --aspects=@score_rust_policies//clippy:linters.bzl%clippy_strict
-build --output_groups=+rules_lint_human
+# Clippy linting
+build:clippy-strict --aspects=@score_rust_policies//clippy:linters.bzl%clippy_strict
+build:clippy-strict --output_groups=+rules_lint_human
+build:lint --config=clippy-strict
 build:lint --@aspect_rules_lint//lint:fail_on_violation=true
 
+build:lint-rust --config=clippy-strict
 build:lint-rust --aspects=@rules_rust//rust:defs.bzl%rust_clippy_aspect
 build:lint-rust --output_groups=+clippy_checks
 build:lint-rust --@rules_rust//:clippy.toml=//:clippy.toml
