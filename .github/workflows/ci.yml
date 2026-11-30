@@ -22,24 +22,30 @@ on:
 
 jobs:
   bazel-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: bazelbuild/setup-bazelisk@v3
 
+      - name: Identify runner image
+        id: runner-image
+        run: echo "image=${ImageOS}-${ImageVersion}" >> "$GITHUB_OUTPUT"
+
       - uses: actions/cache@v4
         with:
           path: "~/.cache/bazel"
-          key: bazel
+          key: bazel-${{ runner.os }}-${{ runner.arch }}-${{ steps.runner-image.outputs.image }}-${{ hashFiles('.bazelversion', 'MODULE.bazel', 'MODULE.bazel.lock') }}
 
       - name: Bazel mod tidy
         run: bazel mod tidy
 
       - name: Build all workspace targets
-        run: bazel build --lockfile_mode=error --config=x86_64-linux //...
+        run: bazel build --lockfile_mode=error --config=x86_64-linux --config=clippy-strict //...
 
       - name: Run all workspace tests
-        run: bazel test --lockfile_mode=error --config=x86_64-linux //...
+        run: bazel test --lockfile_mode=error --config=x86_64-linux --config=clippy-strict //...
 
       - name: Lint rust code (with clippy)
-        run: bazel build --lockfile_mode=error --config=lint-rust //...
+        run: bazel build --lockfile_mode=error --config=x86_64-linux --config=lint-rust //...
