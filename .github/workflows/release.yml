@@ -18,13 +18,13 @@ on:
 
 jobs:
   archive-report:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write # required to upload release assets
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v6
 
       - name: Install lcov
         run: |
